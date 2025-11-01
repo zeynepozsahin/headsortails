@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Yazı Tura Oyunu</title>
+
+    <style>
+        /* 🔹 Genel sayfa stili */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* 🔹 Oyun kutusu */
+        .container {
+            background-color: #ffffffcc;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 350px;
+        }
+
+        /* 🔹 Başlık */
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        /* 🔹 Form elemanları */
+        label {
+            font-weight: bold;
+            color: #444;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #74ebd5;
+            border-radius: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        input[type="radio"] {
+            margin: 10px;
+        }
+
+        /* 🔹 Buton */
+        button {
+            background: linear-gradient(45deg, #6a11cb, #2575fc);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: linear-gradient(45deg, #2575fc, #6a11cb);
+            transform: scale(1.05);
+        }
+
+        /* 🔹 Sonuç mesajı */
+        p {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #333;
+        }
+
+        /* 🔹 Özel renkli mesajlar (Flask mesajına göre) */
+        .kazandi {
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .kaybetti {
+            color: #e63946;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🎯 Yazı Tura Oyunu</h2>
+
+        <form method="POST">
+            <label>Yazı mı Tura mı?</label><br>
+            <input type="radio" name="secim" value="yazı" required> Yazı
+            <input type="radio" name="secim" value="tura" required> Tura <br><br>
+
+            <label>Bir sayı girin (örnek: 1-10):</label><br>
+            <input type="number" name="sayi" min="1" max="10" required><br><br>
+
+            <button type="submit">🎲 Oyna</button>
+        </form>
+
+        <p id="message"></p>
+    </div>
+</body>
+</html>

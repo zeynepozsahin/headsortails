@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Yazı Tura Oyunu</title>
+</head>
+<body>
+    <h2>Yazı Tura Oyunu</h2>
+    <form method="POST">
+        <label>Yazı mı Tura mı?</label><br>
+        <input type="radio" name="secim" value="yazı" required> Yazı
+        <input type="radio" name="secim" value="tura" required> Tura <br><br>
+
+        <label>Bir sayı girin (örnek: 1-10):</label><br>
+        <input type="number" name="sayi" min="1" max="10" required><br><br>
+
+        <button type="submit">Oyna</button>
+    </form>
+
+    <p style="color:blue;">{{ message|safe }}</p>
+</body>
+</html>
